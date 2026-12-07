@@ -5,7 +5,7 @@ once the regression that demonstrates it exists in this repository.
 
 | Release | Candidate scope | Evidence boundary |
 | --- | --- | --- |
-| 0.6.0 | Count confirmed Claude Code subagents | Candidate review pending |
+| 0.6.0 | Count confirmed Claude Code subagents | Exact candidate `c5ee276f4ed41450c08b97bab1485dbd5140c12b` passed independent review and the full gate |
 | 0.5.14 | Optional cost estimate marker | Exact candidate `a15445b74c7e32a48026af73047b6ea92ef5d937` passed independent review and the full gate |
 | 0.5.13 | Reduce redraw overhead | Exact candidate `f78d69c2155a5b96e13c50d23ad6c2a5bd9d39f1` passed independent review and the full gate |
 | 0.5.12 | Opt-in Claude Code timed refresh | Exact candidate `42645b189f01fcd0e3686e6fbfcdbced744ff7cc` passed independent review and the full gate |
@@ -21,6 +21,14 @@ once the regression that demonstrates it exists in this repository.
 | 0.5.2 | Malformed-input fallback width in styled and plain output | Exact candidate `7cc277a7f07d909b8df3c9ba041a629f1e421c4c` passed independent review with no blockers |
 | 0.5.1 | Display-only selection of existing field groups | Exact candidate `24ed27673cffea09c77a9503991b0b193c023304` passed independent review with no blockers |
 | 0.5.0 | Optional TOML, display-only visibility, plain output and a Python 3.11 minimum | Exact candidate `0ceafa28683ebd2109c647952d4c47f926502284` passed independent review with no blockers |
+
+The v0.6.0 local gate passed 864 tests with 92.42% subprocess-aware coverage,
+locked documentation and all-files checks, build, artifact privacy and Twine.
+Renewed exact-candidate review confirmed three agents on cold and warm redraws,
+with unavailable results for malformed content and unpaired launches. Isolated
+upgrades from 0.4.5 and 0.5.14 preserved synthetic settings and ledger bytes
+and permissions. Production run 43636316029 completed on attempt two after
+the initial promotion artifact expired before upload.
 
 The v0.5.14 local gate passed 859 tests with 92.05% subprocess-aware coverage,
 locked checks, build, artifact privacy and Twine. The installed default preview
