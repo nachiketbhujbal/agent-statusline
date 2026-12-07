@@ -4,12 +4,21 @@ This project follows semantic versioning. Versions come from immutable Git tags
 ([ADR 0019](adrs/0019-release-tags-are-immutable.md)); there is no version
 string in the source.
 
-## Unreleased — 0.6.0
+## 0.6.0
 
 - Count distinct subagents confirmed by Claude Code's parent transcript.
   Repeated results and resumes of the same agent count once.
 - Distinguish unavailable counts from zero and label legacy sidechain messages
   separately. The existing `TOOLS.subagents` field remains selectable.
+
+[PR #66](https://github.com/nachiketbhujbal/agent-statusline/pull/66) passed independent review and Linux/macOS CI.
+The [GitHub Release](https://github.com/nachiketbhujbal/agent-statusline/releases/tag/v0.6.0),
+[TestPyPI run 43542097638](https://github.com/nachiketbhujbal/agent-statusline/actions/runs/43542097638), and
+[production PyPI run 43636316029](https://github.com/nachiketbhujbal/agent-statusline/actions/runs/43636316029)
+verified the identical wheel and source archive. The public wheel passed
+a clean installation and isolated self-test. Production completed on attempt
+two after retrieving the release files again when the first attempt's
+temporary promotion artifact had expired before upload.
 
 ## 0.5.14
 

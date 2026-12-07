@@ -55,9 +55,9 @@ installed-artifact evidence.
 | 0.5.12 | Opt-in Claude Code timed refresh | **Released** |
 | 0.5.13 | Reduce redraw overhead | **Released** |
 | 0.5.14 | Optional cost estimate marker | **Released** |
-| 0.6.0 | Correct the Claude Code subagent count in `TOOLS` | **Current** |
+| 0.6.0 | Correct the Claude Code subagent count in `TOOLS` | **Released** |
 
-0.2.1 through 0.2.14 and v0.3.0 through v0.5.14 are tagged and released. The
+0.2.1 through 0.2.14 and v0.3.0 through v0.6.0 are tagged and released. The
 v0.3.0 boundary names that completed, independently proven train as the
 production-ready supported public baseline. Each boundary retains its exact
 review and artifact evidence; GitHub Release objects begin at v0.2.4. The
@@ -724,7 +724,7 @@ hidden metrics. No timing-only release is required without a useful change.
 
 ### 0.6.0 — count confirmed Claude Code subagents
 
-The shipped `TOOLS.subagents` field counts `isSidechain` messages in the
+Before 0.6.0, `TOOLS.subagents` counted `isSidechain` messages in the
 main transcript. On Claude Code 2.1.319, one observed parent transcript had
 three `Agent` calls with structured results identifying three agents and
 zero sidechain messages. Claude wrote the child messages to separate
@@ -732,9 +732,10 @@ transcripts. Both agent-statusline 0.4.5 and 0.5.14 reproduced the false zero
 with synthetic copies of this structure. See the
 [Claude Code hooks reference](https://code.claude.com/docs/en/hooks#subagentstop).
 
-Match parent `Agent` and legacy `Task` calls to structured results with a
-confirmed agent ID. Count distinct IDs over the current transcript, including
-background launches. Keep the existing field ID and priority. On older logs
+Released 0.6.0 matches parent `Agent` and legacy `Task` calls to structured
+results with a confirmed agent ID. It counts distinct IDs over the current
+transcript, including background launches, and retains the existing field ID
+and priority. On older logs
 the renderer can still label sidechain message totals separately. The parser
 uses the existing incremental cache, including a one-time replay of older
 cache entries. See [ADR 0066](adrs/0066-count-confirmed-claude-subagents.md).

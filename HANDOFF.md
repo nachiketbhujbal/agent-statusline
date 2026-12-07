@@ -6,10 +6,11 @@ the roadmap, or accepted ADRs.
 
 ## Current release boundary
 
-- Current release target: 0.6.0, correct Claude Code subagent counting.
+- Current release target: 0.6.0, the completed subagent counting release.
 - Preceding release: v0.5.14, verified on GitHub, TestPyPI and PyPI.
-- Branch owner: Codex on `codex/fix/v0.6.0-subagent-count`.
-- Reviewer role: independent exact-candidate review pending.
+- Active release target: none.
+- Branch owner: none. Package promotions are verified.
+- Reviewer role: implementation review complete. Release records receive independent review.
 - Next planned slices: 0.6.1 schema-2 element visibility and 0.6.2 interactive editor.
 - Hosted CI, Release, and paired package-index promotion workflows are active.
   Every pull request and `main` push runs one
@@ -77,6 +78,32 @@ The complete sequence and exclusions are authoritative in
 a whole or import a later slice into the current release.
 
 ## Resume point
+
+v0.6.0 is verified on GitHub, TestPyPI and production PyPI. Reviewed candidate
+`c5ee276f4ed41450c08b97bab1485dbd5140c12b` merged as `aac6cac212cc88b0c3c31ce7f8e7476d78778c26`.
+Exact main CI 43541844390 passed before annotated tag object
+`283a23c9fbac1f9260f0d1f81569da853ae269f1`. GitHub Release run
+43541961564 published the verified pair:
+
+- Wheel SHA-256 `196509508ed962360480674621a1e37efb7927fe3e106efc8b7fe12d236fdc41`.
+- Source SHA-256 `74a1b55a5a347bc5abf02e570b94811b2adf00798562b3e414b360317c3aad6b`.
+
+[PR #66](https://github.com/nachiketbhujbal/agent-statusline/pull/66) passed independent review and Linux/macOS CI.
+The [GitHub Release](https://github.com/nachiketbhujbal/agent-statusline/releases/tag/v0.6.0),
+[TestPyPI run 43542097638](https://github.com/nachiketbhujbal/agent-statusline/actions/runs/43542097638), and
+[production PyPI run 43636316029](https://github.com/nachiketbhujbal/agent-statusline/actions/runs/43636316029)
+verified the identical wheel and source archive. The public wheel passed
+a clean installation and isolated self-test. Production completed on attempt
+two after retrieving the release files again when the first attempt's
+temporary promotion artifact had expired before upload.
+
+The iMac's Claude-configured executable reports 0.6.0. The November upgrade
+reproduced three subagents in the saved session that exposed the defect. Its
+ledger and Claude settings matched in bytes and permissions. After production
+publication, the iMac tool was installed from PyPI, clearing the temporary
+wheel-directory resolver settings. The installed self-test and config check
+passed with disposable state, and settings and ledger matched across that
+installation.
 
 v0.5.14 is verified on GitHub. [PR #64](https://github.com/nachiketbhujbal/agent-statusline/pull/64)
 merged reviewed candidate `a15445b74c7e32a48026af73047b6ea92ef5d937` as `f1683c2a0bef86d0e0203dcec64bfc1802efd20a`. The exact
